@@ -169,108 +169,108 @@ export default function SemesterManager({ data, onUpdate }: SemesterManagerProps
   const sgpa = calculateSGPA(courses);
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Panel: Settings & Add */}
-        <div className="md:col-span-1 space-y-6">
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 shadow-sm">
-            <h3 className="font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-100">
-              <span className="w-5 h-5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded flex items-center justify-center text-[10px] font-bold border border-blue-100 dark:border-blue-900/50">01</span>
-              General Info
+        <div className="lg:col-span-4 space-y-8">
+          <div className="glass-card rounded-none p-10 shadow-2xl shadow-brand/5 relative overflow-hidden group">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase mb-8 flex items-center gap-3 tracking-[0.4em] neon-text">
+              <span className="w-6 h-6 bg-brand/10 text-brand rounded-none flex items-center justify-center text-[10px] font-black border border-brand/20">01</span>
+              Timeline Scope
             </h3>
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div>
-                <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Select Semester</label>
+                <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Selected Milestone</label>
                 <select 
                   value={selectedSem}
                   onChange={(e) => setSelectedSem(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300"
+                  className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-sm font-black text-slate-200 focus:border-brand focus:bg-brand/5 transition-all appearance-none font-mono"
                 >
-                  {Array.from({ length: 10 }, (_, i) => `Semester ${i + 1}`).map(s => (
-                    <option key={s} value={s}>{s}</option>
+                  {Array.from({ length: 12 }, (_, i) => `Semester ${i + 1}`).map(s => (
+                    <option key={s} value={s} className="bg-black">{s.toUpperCase()}</option>
                   ))}
                 </select>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 shadow-sm">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                <span className="w-5 h-5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded flex items-center justify-center text-[10px] font-bold border border-blue-100 dark:border-blue-900/50">02</span>
-                Add Course
+          <div className="glass-card rounded-none p-10 shadow-2xl shadow-brand/5 relative overflow-hidden group">
+            <div className="flex justify-between items-center mb-8">
+              <h3 className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-3 tracking-[0.4em] neon-text">
+                <span className="w-6 h-6 bg-brand/10 text-brand rounded-none flex items-center justify-center text-[10px] font-black border border-brand/20">02</span>
+                Course Entry
               </h3>
-              <div className="flex bg-slate-100 dark:bg-slate-900 p-0.5 rounded-md">
+              <div className="flex bg-white/5 p-1 rounded-none border border-white/5">
                 <button 
                   onClick={() => setEditMode('single')}
                   className={cn(
-                    "px-2 py-1 text-[9px] font-black uppercase tracking-tighter rounded transition-all",
-                    editMode === 'single' ? "bg-white dark:bg-slate-800 text-blue-600 shadow-sm" : "text-slate-400"
+                    "px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-none transition-all",
+                    editMode === 'single' ? "bg-brand text-white shadow-xl neon-text" : "text-slate-500"
                   )}
                 >
-                  Single
+                  Manual
                 </button>
                 <button 
                   onClick={() => setEditMode('bulk')}
                   className={cn(
-                    "px-2 py-1 text-[9px] font-black uppercase tracking-tighter rounded transition-all",
-                    editMode === 'bulk' ? "bg-white dark:bg-slate-800 text-blue-600 shadow-sm" : "text-slate-400"
+                    "px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-none transition-all",
+                    editMode === 'bulk' ? "bg-brand text-white shadow-xl neon-text" : "text-slate-500"
                   )}
                 >
-                  Bulk
+                  Power
                 </button>
               </div>
             </div>
 
             {editMode === 'single' ? (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Course Name</label>
+                  <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Entity Identity</label>
                   <input 
                     type="text" 
                     value={courseInput.name}
                     onChange={(e) => setCourseInput({...courseInput, name: e.target.value})}
-                    placeholder="e.g. VLSI Design"
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm placeholder:text-slate-300 dark:placeholder:text-slate-600 font-medium text-slate-700 dark:text-slate-300"
+                    placeholder="E.G. DISTRIBUTED COMPUTING"
+                    className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-sm font-black text-slate-200 focus:border-brand focus:bg-brand/5 placeholder:text-slate-800 transition-all font-mono"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Credits</label>
+                    <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Weightage</label>
                     <input 
                       type="number" 
                       value={courseInput.credits}
                       onChange={(e) => setCourseInput({...courseInput, credits: parseInt(e.target.value) || 0})}
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300"
+                      className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-sm font-black text-slate-200 focus:border-brand transition-all font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Mode</label>
+                    <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Metric</label>
                     <select 
                       value={courseInput.mode}
                       onChange={(e) => setCourseInput({...courseInput, mode: e.target.value as any})}
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300"
+                      className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-sm font-black text-slate-200 focus:border-brand transition-all appearance-none font-mono"
                     >
-                      <option value="marks">Marks /100</option>
-                      <option value="grade">Grade Point</option>
+                      <option value="marks" className="bg-black">RAW SCORE</option>
+                      <option value="grade" className="bg-black">GRADE PT</option>
                     </select>
                   </div>
                 </div>
                 {courseInput.mode === 'marks' ? (
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Total Marks (0-100)</label>
-                    <div className="relative">
+                    <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Performance (0-100)</label>
+                    <div className="relative group">
                       <input 
                         type="number" 
                         value={courseInput.marks}
                         onChange={(e) => setCourseInput({...courseInput, marks: e.target.value})}
-                        placeholder="e.g. 85"
-                        className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300"
+                        className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-6xl font-display font-black text-brand focus:bg-brand/10 neon-text transition-all font-mono"
+                        placeholder="00"
                       />
                       {courseInput.marks && (
-                        <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                          <span className="text-[10px] font-black uppercase" style={{ color: getGradeFromMarks(parseFloat(courseInput.marks)).c }}>
-                            {getGradeFromMarks(parseFloat(courseInput.marks)).g} GRADE
+                        <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
+                          <span className="text-[11px] font-black uppercase tracking-[0.2em] px-4 py-2 bg-black border border-brand/20 neon-text">
+                            {getGradeFromMarks(parseFloat(courseInput.marks)).g}
                           </span>
                         </div>
                       )}
@@ -278,44 +278,42 @@ export default function SemesterManager({ data, onUpdate }: SemesterManagerProps
                   </div>
                 ) : (
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 block">Expected Grade</label>
+                    <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Expected Level</label>
                     <select 
                       value={courseInput.pt}
                       onChange={(e) => setCourseInput({...courseInput, pt: parseInt(e.target.value)})}
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300"
+                      className="w-full bg-white/5 border-b border-brand/20 rounded-none px-6 py-4 text-sm font-black text-slate-200 focus:border-brand transition-all appearance-none font-mono"
                     >
                       {GRADE_SCALE.map(g => (
-                        <option key={g.p} value={g.p}>{g.g} — {g.p} pts</option>
+                        <option key={g.p} value={g.p} className="bg-black">{g.g} ({g.p} POINTS)</option>
                       ))}
                     </select>
                   </div>
                 )}
                 <button 
                   onClick={handleAddCourse}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-500/20"
+                  className="w-full py-5 bg-brand hover:bg-brand-dark text-white rounded-none text-[11px] font-black uppercase tracking-[0.4em] transition-all shadow-2xl shadow-brand/20 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 neon-text"
                 >
-                  + Add Course Entry
+                  <Plus className="w-5 h-5" /> Add Course Entry
                 </button>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
-                  <div className="flex justify-between items-end mb-1.5">
-                    <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Paste Course List</label>
-                  </div>
-                  <p className="text-[9px] text-slate-400 dark:text-slate-500 mb-2 italic">Format: Course Name, Credits, Grade (optional)</p>
+                  <label className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-3 block px-1 opacity-60">Matrix Parser</label>
+                  <p className="text-[10px] font-black text-slate-600 mb-4 px-1 uppercase tracking-widest leading-none">Format: [NAME, CREDITS, GRADE]</p>
                   <textarea 
                     value={bulkText}
                     onChange={(e) => setBulkText(e.target.value)}
-                    placeholder={"VLSI Design, 4, S\nEmbedded Systems, 3, A\n..."}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-4 py-3 text-sm font-medium h-48 resize-none font-mono placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:bg-white dark:focus:bg-slate-950 focus:border-blue-300 transition-all text-slate-700 dark:text-slate-300"
+                    placeholder={"PHYSICS, 4, S\nCALCULUS, 3, A"}
+                    className="w-full bg-white/5 border border-brand/20 rounded-none px-8 py-8 text-sm font-mono h-64 resize-none transition-all text-slate-200 focus:border-brand focus:bg-brand/5 placeholder:text-slate-900"
                   />
                 </div>
                 <button 
                   onClick={handleBulkAdd}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-500/20"
+                  className="w-full py-5 bg-brand hover:bg-brand-dark text-white rounded-none text-[11px] font-black uppercase tracking-[0.4em] transition-all shadow-2xl shadow-brand/20 hover:scale-[1.02] active:scale-95 neon-text"
                 >
-                  Parse & Add Courses
+                  Execute Batch Import
                 </button>
               </div>
             )}
@@ -323,164 +321,193 @@ export default function SemesterManager({ data, onUpdate }: SemesterManagerProps
         </div>
 
         {/* Right Panel: List & Review */}
-        <div className="md:col-span-2 space-y-6">
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 min-h-[400px] flex flex-col shadow-sm">
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex items-center gap-3">
-                <h3 className="font-bold text-slate-800 dark:text-slate-100">Courses Workspace</h3>
+        <div className="lg:col-span-8 space-y-8">
+          <div className="glass-card rounded-none p-10 min-h-[600px] flex flex-col shadow-2xl shadow-brand/5 relative overflow-hidden group">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 mb-10">
+              <div className="flex items-center gap-8">
+                <h3 className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-4 tracking-[0.6em] neon-text leading-none">
+                  Active Workspace
+                </h3>
                 {courses.length > 0 && (
                   <button 
                     onClick={selectAll}
-                    className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-tight flex items-center gap-1 hover:text-blue-600 transition-colors"
+                    className="bg-white/5 px-4 py-2 rounded-none text-[10px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 hover:bg-brand/10 hover:text-brand transition-all border border-white/5"
                   >
-                    {selectedIds.size === courses.length ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                    {selectedIds.size === courses.length ? 'Deselect' : 'Select All'}
+                    {selectedIds.size === courses.length ? <CheckSquare className="w-4 h-4 text-brand" /> : <Square className="w-4 h-4" />}
+                    {selectedIds.size === courses.length ? 'Reset' : 'Select All'}
                   </button>
                 )}
               </div>
               {courses.length > 0 && (
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-8">
                   <div className="text-right">
-                    <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Projected SGPA</p>
-                    <p className="font-bold text-2xl leading-none text-blue-600" style={{ color: getGpaColor(sgpa) }}>{sgpa.toFixed(2)}</p>
+                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.4em] mb-4 leading-none">Workspace SGPA</p>
+                    <p className="text-6xl font-display font-black leading-none text-brand neon-text">{sgpa.toFixed(2)}</p>
                   </div>
-                  <button onClick={() => { setCourses([]); setSelectedIds(new Set()); }} className="p-2 text-slate-300 dark:text-slate-600 hover:text-red-500 transition-colors">
-                    <Trash2 className="w-5 h-5" />
-                  </button>
                 </div>
               )}
             </div>
 
             {/* Bulk Action Bar */}
             {selectedIds.size > 0 && (
-              <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/50 rounded-lg flex flex-wrap items-center gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="flex items-center gap-2 pr-4 border-r border-blue-200 dark:border-blue-800">
-                  <span className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase">{selectedIds.size} Selected</span>
+              <div className="mb-8 p-6 bg-brand text-white rounded-none flex flex-wrap items-center gap-8 shadow-2xl shadow-brand/30 animate-in zoom-in duration-300 neon-text">
+                <div className="flex items-center gap-3 pr-8 border-r border-white/20">
+                  <div className="w-10 h-10 bg-black flex items-center justify-center font-black">{selectedIds.size}</div>
+                  <span className="text-[10px] font-black uppercase tracking-widest">Active_Entries</span>
                 </div>
                 
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase">Credits:</span>
-                  {[2, 3, 4].map(v => (
-                    <button 
-                      key={v}
-                      onClick={() => bulkSetCredits(v)}
-                      className="px-2 py-1 bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-700 rounded text-[10px] font-bold text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-sm"
-                    >
-                      {v}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-4">
+                  <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Units:</span>
+                  <div className="flex gap-2">
+                    {[1, 2, 3, 4].map(v => (
+                      <button 
+                        key={v}
+                        onClick={() => bulkSetCredits(v)}
+                        className="w-10 h-10 bg-black/40 hover:bg-white text-white hover:text-brand transition-all font-mono font-bold"
+                      >
+                        {v}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase">Grade:</span>
+                <div className="flex items-center gap-4">
+                  <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Grade:</span>
                   <select 
                     onChange={(e) => bulkSetGrade(parseInt(e.target.value))}
-                    className="bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-700 rounded text-[10px] font-bold text-blue-600 px-2 py-1 outline-none"
+                    className="bg-black/40 border-none rounded-none text-[10px] font-black text-white px-4 py-2 appearance-none uppercase tracking-widest"
                   >
-                    <option value="">Set Grade</option>
+                    <option value="" className="text-white bg-black">Set Grade</option>
                     {GRADE_SCALE.map(g => (
-                      <option key={g.p} value={g.p}>{g.g}</option>
+                      <option key={g.p} value={g.p} className="text-white bg-black">{g.g}</option>
                     ))}
                   </select>
                 </div>
 
                 <button 
                   onClick={bulkDelete}
-                  className="ml-auto text-[10px] font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 px-2 py-1 rounded transition-colors flex items-center gap-1"
+                  className="ml-auto w-12 h-12 bg-black/40 hover:bg-white text-white hover:text-brand transition-all flex items-center justify-center group/del"
                 >
-                  <Trash2 className="w-3 h-3" /> Remove Selected
+                  <Trash2 className="w-6 h-6" />
                 </button>
               </div>
             )}
 
             {courses.length === 0 ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center py-10">
-                <div className="w-20 h-20 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-full flex items-center justify-center text-3xl mb-4 grayscale opacity-40">📊</div>
-                <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Awaiting course data</p>
+              <div className="flex-1 flex flex-col items-center justify-center text-center py-20 grayscale opacity-10">
+                <p className="text-lg font-black text-slate-100 uppercase tracking-[0.8em] font-mono">Workspace_Idle</p>
+                <div className="w-32 h-[1px] bg-brand mt-4 animate-pulse" />
               </div>
             ) : (
-              <div className="flex-1">
-                <div className="overflow-hidden border border-slate-100 dark:border-slate-700 rounded">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="bg-slate-50 dark:bg-slate-900/50 text-left text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b border-slate-100 dark:border-slate-700">
-                        <th className="w-10 px-6 py-3"></th>
-                        <th className="px-6 py-3">Course Name</th>
-                        <th className="px-6 py-3 text-center">Credits</th>
-                        <th className="px-6 py-3 text-center">Grade</th>
-                        <th className="px-6 py-3"></th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-50 dark:divide-slate-700 text-slate-700 dark:text-slate-300">
-                      {courses.map(c => (
-                        <tr 
-                          key={c.id} 
-                          className={cn(
-                            "text-sm transition-colors",
-                            selectedIds.has(c.id) ? "bg-blue-50/50 dark:bg-blue-900/10" : "hover:bg-slate-50 dark:hover:bg-slate-700/50"
-                          )}
-                        >
-                          <td className="px-6 py-4">
+              <div className="flex-1 overflow-x-auto pb-6">
+                <table className="w-full border-separate border-spacing-y-4">
+                  <thead>
+                    <tr className="text-left text-[10px] font-black text-slate-600 uppercase tracking-[0.4em]">
+                      <th className="w-16 px-6"></th>
+                      <th className="px-6">Entity_Identity</th>
+                      <th className="px-6 text-center">Unit</th>
+                      <th className="px-6 text-center">Resonance</th>
+                      <th className="w-16 px-6"></th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-200">
+                    {courses.map(c => (
+                      <tr 
+                        key={c.id} 
+                        className={cn(
+                          "group/row transition-all duration-300",
+                          selectedIds.has(c.id) ? "translate-x-2" : ""
+                        )}
+                      >
+                        <td className="p-0">
+                          <div className={cn(
+                            "h-20 flex items-center justify-center transition-colors border-l-4",
+                            selectedIds.has(c.id) ? "border-brand bg-brand/10 text-brand" : "border-transparent bg-white/5 group-hover/row:bg-white/10"
+                          )}>
                             <button 
                               onClick={() => toggleSelect(c.id)}
-                              className={cn(
-                                "transition-colors",
-                                selectedIds.has(c.id) ? "text-blue-600" : "text-slate-300 dark:text-slate-700"
-                              )}
+                              className="w-full h-full flex items-center justify-center outline-none"
                             >
-                              {selectedIds.has(c.id) ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
+                              {selectedIds.has(c.id) ? <CheckSquare className="w-5 h-5" /> : <Square className="w-5 h-5 opacity-10" />}
                             </button>
-                          </td>
-                          <td 
-                            className="px-6 py-4 max-w-[240px] truncate font-bold cursor-pointer"
-                            onClick={() => toggleSelect(c.id)}
-                          >
-                            {c.name}
-                          </td>
-                          <td className="px-6 py-4 text-center font-medium text-slate-500 dark:text-slate-400">{c.credits}</td>
-                          <td className="px-6 py-4 text-center">
-                            <span className="font-bold flex flex-col items-center leading-tight" style={{ color: getGpaColor(c.pt) }}>
-                              {c.grade}
-                              <span className="text-[9px] font-black text-slate-300 dark:text-slate-600 tracking-tighter">{c.pt} PTS</span>
-                            </span>
-                          </td>
-                          <td className="px-6 py-4 text-right">
-                            <button onClick={() => removeCourse(c.id)} className="text-slate-200 dark:text-slate-700 hover:text-red-500 transition-colors p-1">
-                              <X className="w-4 h-4" />
+                          </div>
+                        </td>
+                        <td className={cn(
+                          "px-6 h-20 transition-colors bg-white/5 group-hover/row:bg-white/10"
+                        )}>
+                          <div className="flex flex-col">
+                            <span className="font-black text-[11px] leading-tight uppercase tracking-widest">{c.name}</span>
+                            <span className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mt-1 font-mono">{c.id.slice(0, 8)}</span>
+                          </div>
+                        </td>
+                        <td className={cn(
+                          "px-6 h-20 text-center font-mono font-bold text-sm bg-white/5 group-hover/row:bg-white/10"
+                        )}>
+                          {c.credits}
+                        </td>
+                        <td className={cn(
+                          "px-6 h-20 text-center bg-white/5 group-hover/row:bg-white/10"
+                        )}>
+                          <div className="flex flex-col items-center">
+                            <span className="text-2xl font-display font-black leading-none text-brand neon-text">{c.grade}</span>
+                            <span className="text-[9px] font-black text-slate-600 uppercase mt-1">{c.pt} PTS</span>
+                          </div>
+                        </td>
+                        <td className={cn(
+                          "p-0 transition-colors bg-white/5 group-hover/row:bg-white/10"
+                        )}>
+                          <div className="h-20 flex items-center justify-center px-4">
+                            <button 
+                              onClick={() => removeCourse(c.id)} 
+                              className="w-10 h-10 text-slate-700 hover:text-brand transition-all flex items-center justify-center"
+                            >
+                              <Plus className="w-5 h-5 rotate-45" />
                             </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
 
-            <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-3">
+            <div className="mt-auto pt-10 flex flex-col sm:flex-row gap-6">
+              <div className="flex-1 bg-white/5 border border-white/5 p-6 flex items-center gap-6">
+                <div className="w-12 h-12 bg-black border border-brand/20 flex items-center justify-center text-brand font-black text-xl neon-text">!</div>
+                <div>
+                  <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1 opacity-60">Status_Report</p>
+                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+                    {courses.length === 0 ? "Pending Data Stream" : `${courses.length} RECORD(S) READY FOR SYNC`}
+                  </p>
+                </div>
+              </div>
               <button 
                 onClick={saveSemester}
                 disabled={courses.length === 0}
-                className="px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-20 disabled:grayscale text-white rounded text-xs font-bold uppercase tracking-widest transition-all shadow-xl shadow-blue-500/20 active:scale-95"
+                className="px-12 py-5 bg-brand hover:bg-brand-dark disabled:bg-white/5 disabled:text-slate-800 text-white rounded-none text-[11px] font-black uppercase tracking-[0.5em] transition-all shadow-2xl shadow-brand/30 hover:scale-[1.05] active:scale-95 group/save neon-text"
               >
-                {editingSemId ? 'Update' : 'Confirm & Save'} Semester
+                COMMIT_MATRIX_SYNC
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.semesters.map(s => (
-              <div key={s.id} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-lg flex justify-between items-center group hover:border-blue-600/40 transition-colors shadow-sm">
-                <div>
-                  <h4 className="font-bold text-slate-800 dark:text-slate-100">{s.name}</h4>
-                  <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">{s.courses.length} Courses · SGPA: {s.sgpa.toFixed(2)}</p>
+              <div key={s.id} className="glass-card rounded-none p-8 flex justify-between items-center group/card border border-white/5 hover:border-brand/40 transition-all duration-500 hover:shadow-2xl hover:shadow-brand/5 cursor-pointer bg-black/40" onClick={() => loadForEdit(s)}>
+                <div className="flex flex-col">
+                  <span className="text-[10px] font-black text-brand uppercase tracking-[0.4em] mb-4 neon-text leading-none">{s.name}</span>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[9px] font-black text-slate-600 uppercase tracking-widest leading-none">{s.courses.length} COURSE_ENTRIES</span>
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-4xl font-display font-black text-slate-100 neon-text leading-none">{s.sgpa.toFixed(2)}</span>
+                      <span className="text-[10px] font-black text-slate-700 tracking-widest">SGPA</span>
+                    </div>
+                  </div>
                 </div>
-                <button 
-                  onClick={() => loadForEdit(s)}
-                  className="w-9 h-9 flex items-center justify-center rounded bg-slate-50 dark:bg-slate-900 text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 transition-all border border-slate-200 dark:border-slate-700"
-                >
-                  <Edit3 className="w-4 h-4" />
-                </button>
+                <div className="w-14 h-14 bg-black text-slate-700 group-hover/card:text-brand border border-white/5 group-hover/card:border-brand/30 transition-all duration-500 flex items-center justify-center">
+                  <Edit3 className="w-6 h-6" />
+                </div>
               </div>
             ))}
           </div>

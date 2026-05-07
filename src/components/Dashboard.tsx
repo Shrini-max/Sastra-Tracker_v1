@@ -14,7 +14,7 @@ import {
   Filler 
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { AlertCircle, CheckCircle2, TrendingUp, GraduationCap, Layers } from 'lucide-react';
+import { AlertCircle, CheckCircle2, TrendingUp, GraduationCap, Layers, Zap } from 'lucide-react';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -84,110 +84,130 @@ export default function Dashboard({ data }: DashboardProps) {
   }
 
   return (
-    <div className="space-y-8 pb-10">
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard 
-          label="Cumulative GPA" 
-          value={cgpa.toFixed(2)} 
-          sub={classification.label}
-          badge={classification.class}
-          color={getGpaColor(cgpa)}
-        />
-        <MetricCard 
-          label="Last SGPA" 
-          value={lastSem?.sgpa.toFixed(2) || '—'} 
-          sub={lastSem?.name || 'No data'}
-          color={getGpaColor(lastSem?.sgpa || 0)}
-        />
-        <MetricCard 
-          label="Credits Earned" 
-          value={`${tc}`} 
-          max={`/ ${rules.totalCredits}`}
-          sub={
-            <div className="w-full mt-2">
-              <div className="flex justify-between text-[10px] font-bold mb-1">
-                <span>PROGRESS</span>
-                <span>{progress.toFixed(0)}%</span>
+    <div className="space-y-12 pb-32">
+      {/* Top Banner Stats */}
+      <section className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="glass-card rounded-none p-8 flex flex-col justify-between h-48 border-l-4 border-brand shadow-xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+            <GraduationCap className="w-12 h-12 text-brand" />
+          </div>
+          <span className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] neon-text leading-none">Current_Archive</span>
+          <div>
+            <h4 className="text-5xl font-display font-black text-brand neon-text leading-none">{cgpa.toFixed(2)}</h4>
+            <p className="text-[10px] text-slate-600 font-black uppercase mt-4 tracking-widest leading-none">Global_Score</p>
+          </div>
+        </div>
+
+        <div className="glass-card rounded-none p-8 flex flex-col justify-between h-48 border-l-4 border-white/5 shadow-xl relative overflow-hidden group">
+           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+            <Layers className="w-12 h-12 text-white" />
+          </div>
+          <span className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] neon-text leading-none">History_Registry</span>
+          <div>
+            <h4 className="text-5xl font-display font-black text-slate-100 leading-none">{semesters.length}</h4>
+            <p className="text-[10px] text-slate-600 font-black uppercase mt-4 tracking-widest leading-none">Cycles_Logged</p>
+          </div>
+        </div>
+
+        <div className="glass-card rounded-none p-8 flex flex-col justify-between h-48 border-l-4 border-white/5 shadow-xl relative overflow-hidden group">
+           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+            <TrendingUp className="w-12 h-12 text-white" />
+          </div>
+          <span className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] neon-text leading-none">Operational_Status</span>
+          <div className="space-y-4">
+            <h4 className="text-xl font-display font-black text-emerald-500 leading-tight uppercase neon-text">{classification.label}</h4>
+            <p className="text-[10px] text-slate-600 font-black uppercase tracking-widest leading-none">Stability_Index</p>
+          </div>
+        </div>
+
+        <div className="glass-card rounded-none p-8 flex flex-col justify-between h-48 border-l-4 border-white/5 shadow-xl relative overflow-hidden group">
+           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+            <Zap className="w-12 h-12 text-white" />
+          </div>
+          <span className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em] neon-text leading-none">Unit_Resonance</span>
+          <div>
+            <h4 className="text-5xl font-display font-black text-slate-100 leading-none">{tc}</h4>
+            <p className="text-[10px] text-slate-600 font-black uppercase mt-4 tracking-widest leading-none">Matrix_Units</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <section className="lg:col-span-2 space-y-8">
+          <div className="flex justify-between items-center px-2">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-4 tracking-[0.6em] neon-text leading-none">
+              <TrendingUp className="w-6 h-6 text-brand" /> Performance_History
+            </h3>
+            <div className="flex gap-4">
+              <div className="flex items-center gap-2">
+                 <div className="w-2 h-2 rounded-none bg-brand shadow-[0_0_8px_#ff003c]" />
+                 <span className="text-[9px] font-black text-slate-600 uppercase tracking-widest leading-none">SGPA_VECTOR</span>
               </div>
-              <div className="pbar"><div className="pfill bg-emerald-500" style={{ width: `${progress}%` }} /></div>
             </div>
-          }
-        />
-        <MetricCard 
-          label="Arrears Status" 
-          value={hasArrears ? 'Active' : 'Clear'} 
-          sub={hasArrears ? 'Action needed' : 'Outstanding results'}
-          icon={hasArrears ? <AlertCircle className="w-8 h-8 text-red-500" /> : <CheckCircle2 className="w-8 h-8 text-emerald-500" />}
-        />
-      </div>
+          </div>
+          
+          <div className="glass-card rounded-none p-6 h-[400px] shadow-2xl relative border border-white/5">
+            <Line 
+              data={{
+                labels: semesters.map(s => s.name.toUpperCase()),
+                datasets: [
+                  {
+                    label: 'SGPA',
+                    data: semesters.map(s => s.sgpa),
+                    borderColor: '#ff003c',
+                    backgroundColor: 'rgba(255, 0, 60, 0.1)',
+                    tension: 0.2,
+                    fill: true,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#ff003c',
+                    borderWidth: 3,
+                  }
+                ]
+              }} 
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  y: { min: 0, max: 10, ticks: { color: '#333', font: { family: 'monospace', weight: '900', size: 10 } }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                  x: { ticks: { color: '#333', font: { family: 'monospace', weight: '900', size: 10 } }, grid: { display: false } }
+                },
+                plugins: {
+                  legend: { display: false }
+                }
+              } as any} 
+            />
+          </div>
+        </section>
 
-      {/* Chart Section */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 h-[400px] shadow-sm">
-        <Line data={chartData} options={chartOptions as any} />
-      </div>
-
-      {/* History Table */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
-        <div className="p-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
-          <h3 className="font-bold text-slate-800 dark:text-slate-100">Semester History</h3>
-          <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded">
-            {semesters.length} TOTAL
-          </span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="text-left text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
-                <th className="px-6 py-3">Semester</th>
-                <th className="px-6 py-3">Credits</th>
-                <th className="px-6 py-3">SGPA</th>
-                <th className="px-6 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-50 dark:divide-slate-700">
-              {semesters.map((s, idx) => (
-                <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group">
-                  <td className="px-6 py-4">
-                    <p className="font-bold text-slate-800 dark:text-slate-100">{s.name}</p>
-                    <p className="text-[10px] text-slate-400 font-medium uppercase">{s.courses.length} courses</p>
-                  </td>
-                  <td className="px-6 py-4 text-sm font-medium text-slate-500 dark:text-slate-400">{s.tc} pts</td>
-                  <td className="px-6 py-4">
-                    <span className="font-black text-lg" style={{ color: getGpaColor(s.sgpa) }}>{s.sgpa.toFixed(2)}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    {s.courses.some(c => c.pt === 0) ? (
-                      <span className="text-[10px] font-bold text-red-600 uppercase tracking-tight bg-red-50 dark:bg-red-950/30 px-2.5 py-1 rounded border border-red-100 dark:border-red-900/50">Pending Arrears</span>
-                    ) : (
-                      <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-tight bg-emerald-50 dark:bg-emerald-950/30 px-2.5 py-1 rounded border border-emerald-100 dark:border-emerald-900/50">Cleared</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MetricCard({ label, value, max, sub, badge, color, icon }: any) {
-  return (
-    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 relative overflow-hidden group hover:border-blue-600/30 transition-colors shadow-sm">
-      <div className="absolute top-0 left-0 w-full h-1 bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-      <div className="flex justify-between items-start mb-4">
-        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest leading-none">{label}</span>
-        {icon}
-      </div>
-      <div className="flex items-baseline gap-1 mb-2">
-        <span className="text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100" style={{ color }}>{value}</span>
-        {max && <span className="text-sm font-bold text-slate-400 dark:text-slate-600">{max}</span>}
-      </div>
-      <div className="flex items-center gap-2">
-        {typeof sub === 'string' ? <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{sub}</p> : sub}
-        {badge && <span className={cn("text-[9px] font-black px-1.5 py-0.5 rounded border uppercase", badge.replace('border-amber-500/20', 'border-amber-200').replace('border-blue-500/20', 'border-blue-200').replace('border-purple-500/20', 'border-purple-200').replace('border-slate-500/20', 'border-slate-200'))}>{badge.split(' ').pop()}</span>}
+        <section className="space-y-8">
+           <h3 className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-4 tracking-[0.6em] neon-text leading-none pl-2">
+            <Layers className="w-6 h-6 text-brand" /> Operational_Feed
+          </h3>
+          <div className="glass-card rounded-none p-8 space-y-6 shadow-2xl border border-white/5">
+             {semesters.length === 0 ? (
+               <div className="text-center py-20 opacity-20">
+                 <p className="text-[10px] font-black uppercase tracking-[0.4em]">Matrix_Empty</p>
+               </div>
+             ) : (
+               semesters.slice().reverse().map((sem) => (
+                 <div key={sem.id} className="group p-6 bg-white/5 hover:bg-white/10 border-l-2 border-transparent hover:border-brand rounded-none transition-all cursor-default relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-1 h-8 bg-brand/40 animate-pulse" />
+                    </div>
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest opacity-60">SEM_{sem.name.slice(-1) || 'X'}</span>
+                      <span className="text-xl font-display font-black text-brand neon-text leading-none">{sem.sgpa.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between items-end">
+                      <h5 className="text-[11px] font-black text-slate-400 uppercase tracking-widest">{sem.name}</h5>
+                      <span className="text-[10px] text-slate-600 font-mono opacity-40 uppercase">{sem.tc} UNITS</span>
+                    </div>
+                 </div>
+               ))
+             )}
+          </div>
+        </section>
       </div>
     </div>
   );

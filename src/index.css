@@ -1,52 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #2563eb; /* blue-600 */
-  --color-brand-light: #60a5fa; /* blue-400 */
-  --color-brand-dark: #1e40af; /* blue-800 */
-  --color-surface: #f8fafc; /* slate-50 */
-  --color-surface-lighter: #ffffff; /* white */
-  --color-border: #e2e8f0; /* slate-200 */
-  --color-text-main: #0f172a; /* slate-900 */
-  --color-text-muted: #64748b; /* slate-500 */
-  --color-text-dark: #94a3b8; /* slate-400 */
+  --color-brand: #ff003c; /* Neon Scarlet */
+  --color-brand-light: #ff4d7a;
+  --color-brand-dark: #8b0000;
   
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-[lg]: 0px; 
+  --radius-[xl]: 2px;
+  --radius-[2xl]: 4px;
+  --radius-[3xl]: 8px;
+  --radius-[4xl]: 12px;
 }
 
 @layer base {
   :root {
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --border-main: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #64748b;
-  }
-
-  .dark {
-    --bg-main: #0f172a;
-    --bg-card: #1e293b;
-    --border-main: #334155;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
+    --bg-main: #020202; /* Absolute Noir */
+    --bg-card: #0a0a0a;
+    --border-main: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #666666;
+    color-scheme: dark;
   }
 
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply antialiased selection:bg-brand selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-[0.2em] uppercase font-black;
   }
 }
 
-.pbar { @apply h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden; }
-.pfill { @apply h-full rounded-full transition-[width] duration-500 ease-in-out; }
+.pbar { @apply h-1 bg-white/5 overflow-hidden; }
+.pfill { @apply h-full transition-[width] duration-1000 ease-out shadow-[0_0_15px_#ff003c]; }
 
-input:focus, select:focus {
-  @apply outline-none ring-2 ring-brand/10 border-brand bg-brand/5;
+input, select, textarea {
+  @apply transition-all duration-300 outline-none;
 }
 
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
-::-webkit-scrollbar-track { @apply bg-transparent; }
+input:focus, select:focus, textarea:focus {
+  @apply ring-0 border-brand bg-brand/5;
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-thumb { @apply bg-brand/30 hover:bg-brand/60 transition-colors; }
+::-webkit-scrollbar-track { @apply bg-black; }
+
+.glass-card {
+  @apply bg-black/60 backdrop-blur-3xl border border-white/5;
+}
+
+.neon-text {
+  text-shadow: 0 0 8px rgba(255, 0, 60, 0.6);
+}
+
+.brutalist-border {
+  @apply border-l-4 border-brand;
+}
 

@@ -24,7 +24,7 @@ import InternalsCalc from './components/InternalsCalc';
 import SemesterManager from './components/SemesterManager';
 import Predictor from './components/Predictor';
 import Settings from './components/Settings';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 
 const DATA_VERSION = 4;
 const KEY = 'sastra_v4';
@@ -154,153 +154,130 @@ export default function App() {
   };
 
   return (
-    <div className={cn(
-      "flex flex-col md:flex-row h-screen overflow-hidden",
-      theme === 'dark' ? "bg-slate-900 text-slate-100" : "bg-slate-50 text-slate-900"
-    )}>
-      {/* Side Icon Rail */}
+    <div className="flex flex-col md:flex-row h-screen overflow-hidden font-sans bg-slate-950 text-slate-100">
+      {/* Sidebar Rail */}
       <aside className={cn(
-        "fixed inset-y-0 left-0 z-50 w-16 transform transition-transform duration-300 md:relative md:translate-x-0 flex flex-col items-center py-6 gap-8",
-        theme === 'dark' ? "bg-slate-800 border-slate-700" : "bg-white border-slate-200",
-        "border-r",
+        "fixed inset-y-0 left-0 z-50 w-24 transform transition-all duration-500 md:relative md:translate-x-0 flex flex-col items-center py-8 gap-12 bg-black border-slate-900 border-r shadow-2xl shadow-black/5",
         isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
       )}>
-        <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-lg mb-4">🎓</div>
+        <div className="w-12 h-12 bg-brand rounded-none flex items-center justify-center text-white font-black text-2xl shadow-xl shadow-brand/20 active:scale-90 transition-transform neon-text">
+          S
+        </div>
         
-        <nav className="flex flex-col items-center gap-6 w-full">
+        <nav className="flex flex-col items-center gap-4 w-full px-4">
           {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => { setActiveTab(tab.id); setIsMobileMenuOpen(false); }}
               title={tab.label}
               className={cn(
-                "p-2.5 rounded transition-all duration-200 relative group",
+                "p-4 rounded-none transition-all duration-300 relative group flex flex-col items-center gap-1 w-full",
                 activeTab === tab.id 
-                  ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600" 
-                  : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                  ? "bg-brand text-white shadow-xl shadow-brand/20" 
+                  : "text-slate-500 hover:text-slate-200 hover:bg-slate-900"
               )}
             >
-              <tab.icon className="w-6 h-6" />
-              {activeTab === tab.id && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-600 rounded-r shadow-[0_0_10px_rgba(37,99,235,0.3)]" />
-              )}
+              <tab.icon className={cn("w-6 h-6 transition-transform group-hover:scale-110", activeTab === tab.id ? "stroke-[2.5]" : "")} />
+              <span className={cn(
+                "text-[9px] font-black uppercase tracking-tighter transition-all",
+                activeTab === tab.id ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              )}>{tab.label.slice(0, 4)}</span>
             </button>
           ))}
         </nav>
 
-        <div className="mt-auto flex flex-col items-center gap-4">
-          <button 
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            className="p-2.5 rounded text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all"
-          >
-            {theme === 'light' ? <Moon className="w-6 h-6" /> : <Sun className="w-6 h-6" />}
-          </button>
-          <div className={cn(
-            "w-2 h-2 rounded-full",
-            syncStatus === 'synced' ? "bg-emerald-500" : "bg-amber-400"
-          )} />
-          {user ? (
-            <button onClick={logout} className="p-2 text-slate-300 hover:text-red-500 transition-colors">
-              <LogOut className="w-5 h-5" />
-            </button>
-          ) : (
-            <button onClick={login} className="p-2 text-slate-300 hover:text-blue-600 transition-colors">
-              <User className="w-5 h-5" />
-            </button>
-          )}
+        <div className="mt-auto flex flex-col items-center gap-6 w-full px-4">
+          <div className="relative group cursor-pointer" onClick={() => setActiveTab('settings')}>
+            <div className="w-12 h-12 rounded-none bg-slate-900/50 border-2 border-transparent group-hover:border-brand p-1 transition-all overflow-hidden">
+              <img 
+                src={user?.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.displayName || 'guest'}`} 
+                className="w-full h-full object-cover grayscale brightness-125" 
+                alt="Profile" 
+              />
+            </div>
+            <div className={cn(
+              "absolute -bottom-1 -right-1 w-3 h-3 rounded-none",
+              syncStatus === 'synced' ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"
+            )} />
+          </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 flex flex-col overflow-hidden">
+      <main className="flex-1 min-w-0 flex flex-col overflow-hidden relative">
         {/* Top Header */}
-        <header className={cn(
-          "h-14 flex items-center justify-between px-6 z-40 border-b",
-          theme === 'dark' ? "bg-slate-800 border-slate-700" : "bg-white border-slate-200"
-        )}>
-          <div className="flex items-center gap-3">
-            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-2 text-slate-400">
-              {isMobileMenuOpen ? <X /> : <Menu />}
+        <header className="h-20 flex items-center justify-between px-10 z-40 transition-colors bg-black/40 backdrop-blur-3xl border-b border-white/5">
+          <div className="flex items-center gap-6">
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-3 bg-slate-900 rounded-none text-slate-500">
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <span className={cn(
-              "font-bold tracking-tight text-lg uppercase",
-              theme === 'dark' ? "text-slate-200" : "text-slate-800"
-            )}>
-              {tabs.find(t => t.id === activeTab)?.label} <span className="text-blue-600">PANEL</span>
-            </span>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-black text-brand uppercase tracking-[0.5em] mb-1 neon-text">
+                SASTRA.NET // UNIT-K
+              </span>
+              <h2 className="text-xl font-display font-black text-slate-100 tracking-[0.2em] uppercase">
+                {tabs.find(t => t.id === activeTab)?.label}
+              </h2>
+            </div>
           </div>
 
-          <div className="hidden sm:flex items-center gap-6">
-            <div className="text-right">
-              <p className="text-[10px] font-bold uppercase text-slate-400 tracking-widest leading-none mb-1">Global Weight</p>
-              <p className="text-sm text-blue-600 font-bold">{cgpa.toFixed(2)} CGPA</p>
-            </div>
-            {user && (
-              <div className="flex items-center gap-3 pl-6 border-l border-slate-100 dark:border-slate-700">
-                <div className="text-right">
-                  <p className={cn(
-                    "text-xs font-bold truncate max-w-[120px]",
-                    theme === 'dark' ? "text-slate-200" : "text-slate-800"
-                  )}>{user.displayName?.split(' ')[0]}</p>
-                  <p className="text-[9px] font-bold text-emerald-500 uppercase flex items-center gap-1 justify-end">
-                    <RefreshCcw className="w-2.5 h-2.5" /> Live
-                  </p>
-                </div>
-                <img src={user.photoURL || ''} className="w-8 h-8 rounded bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600" alt="" />
+          <div className="hidden lg:flex items-center gap-10">
+            <div className="flex items-center gap-4 bg-slate-900/50 rounded-none p-3 px-6 brutalist-border">
+              <div className="text-right">
+                <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest leading-none mb-1 opacity-50">SCORE_DATA</p>
+                <p className="text-2xl font-display font-black text-brand neon-text leading-none">{cgpa.toFixed(2)}</p>
               </div>
-            )}
+              <div className="w-10 h-10 rounded-none bg-brand/5 flex items-center justify-center text-brand">
+                <LayoutDashboard className="w-5 h-5" />
+              </div>
+            </div>
           </div>
         </header>
 
         {/* Scrollable Workspace */}
-        <div className={cn(
-          "flex-1 overflow-y-auto overflow-x-hidden p-6 md:p-8",
-          theme === 'dark' ? "bg-slate-900" : "bg-slate-50/50"
-        )}>
+        <div className="flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-24 px-6 md:px-12 bg-[#020202]">
           <AnimatePresence mode="wait">
             <motion.div
+              layout
               key={activeTab}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
-              className="max-w-6xl mx-auto w-full"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+              className="max-w-7xl mx-auto w-full h-full"
             >
               {renderTab()}
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Status Bar */}
-        <footer className="h-8 bg-slate-900 text-slate-400 text-[10px] flex items-center justify-between px-6 uppercase tracking-widest font-bold">
-          <div className="flex gap-6">
-            <span>Core v4.0.2</span>
-            <span>Status: {syncStatus === 'synced' ? 'Online' : 'Pending'}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className={cn("w-1.5 h-1.5 rounded-full", syncStatus === 'synced' ? "bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" : "bg-amber-400")} />
-            <span>SASTRA Internal Network</span>
-          </div>
-        </footer>
+        {/* Global Progress Line (Top Decor) */}
+        <div className="absolute top-20 left-0 right-0 h-px bg-white/5" />
       </main>
 
-      {/* Mobile Nav */}
-      <nav className={cn(
-        "md:hidden fixed bottom-0 left-0 right-0 border-t flex justify-around p-3 z-50 transition-colors",
-        theme === 'dark' ? "bg-slate-800/90 border-slate-700" : "bg-white/90 border-slate-200",
-        "backdrop-blur-xl"
-      )}>
+      {/* Mobile Nav Overlay */}
+      {isMobileMenuOpen && (
+        <motion.div 
+          initial={{ opacity: 0 }} 
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-[45] md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile Bottom Nav */}
+      <nav className="md:hidden fixed bottom-6 left-6 right-6 h-20 rounded-none border flex justify-around items-center px-4 z-50 shadow-2xl bg-black/90 border-slate-900 backdrop-blur-2xl">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              "flex flex-col items-center gap-1 p-2 rounded transition-all",
-              activeTab === tab.id ? "text-blue-600" : "text-slate-400 dark:text-slate-500"
+              "flex flex-col items-center gap-1.5 p-3 rounded-none transition-all duration-300",
+              activeTab === tab.id ? "text-brand bg-brand/5 scale-110" : "text-slate-600 hover:text-slate-200"
             )}
           >
-            <tab.icon className="w-6 h-6" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">{tab.label}</span>
+            <tab.icon className={cn("w-6 h-6", activeTab === tab.id ? "stroke-[2.5]" : "")} />
+            {activeTab === tab.id && <motion.div layoutId="mobile-indicator" className="w-1 h-1 bg-current" />}
           </button>
         ))}
       </nav>
